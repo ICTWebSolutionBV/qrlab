@@ -11,22 +11,22 @@
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.2.2",
-        "concurrently": "^10.0.5",
+        "concurrently": "^10.1.0",
         "laravel-vite-plugin": "^3.0.1",
         "tailwindcss": "^4.2.2",
-        "vite": "^8.0.8"
+        "vite": "^8.4.1"
     },
     "dependencies": {
         "@inertiajs/vue3": "^3.0.3",
-        "@lucide/vue": "^1.75.0",
+        "@lucide/vue": "^1.88.0",
         "@simplewebauthn/browser": "^14.0.0",
-        "@vitejs/plugin-vue": "^6.0.6",
+        "@vitejs/plugin-vue": "^6.1.1",
         "@vueuse/core": "^15.0.0",
-        "axios": "^1.15.0",
-        "chart.js": "^4.5.1",
+        "axios": "^1.22.0",
+        "chart.js": "^4.6.3",
         "html-to-image": "^1.11.13",
         "qr-code-styling": "^1.9.2",
-        "vue": "^3.5.32",
+        "vue": "^3.5.47",
         "vue-chartjs": "^5.3.3"
     }
 }
