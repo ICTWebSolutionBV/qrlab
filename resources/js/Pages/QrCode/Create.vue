@@ -1005,7 +1005,7 @@ const copyQrToClipboard = async () => {
                                     @click="form.frame_style = f.value"
                                     :title="f.label"
                                     :class="[form.frame_style === f.value ? 'border-primary-500 ring-2 ring-primary-200 dark:ring-primary-900/40' : 'border-gray-200 dark:border-gray-700 hover:border-gray-300']"
-                                    class="aspect-square bg-white dark:bg-gray-950 border rounded-lg flex items-center justify-center transition-colors overflow-hidden">
+                                    class="aspect-square bg-white border rounded-lg flex items-center justify-center transition-colors overflow-hidden">
                                     <div class="qf-thumb">
                                         <QrFrame
                                             :data="'QRLAB'"
@@ -1109,61 +1109,64 @@ const copyQrToClipboard = async () => {
                     <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6">
                         <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 text-center">Preview</h2>
 
-                        <!-- Header text -->
-                        <p v-if="form.header_text" :style="headerStyle">{{ form.header_text }}</p>
+                        <!-- Label colours are picked for print, so keep the paper white in dark mode too -->
+                        <div class="bg-white dark:rounded-lg dark:p-3">
+                            <!-- Header text -->
+                            <p v-if="form.header_text" :style="headerStyle">{{ form.header_text }}</p>
 
-                        <div class="qf-preview-stage" ref="previewStageRef">
-                            <QrFrame v-if="form.frame_style && form.frame_style !== 'none'"
-                                :data="qrContent"
-                                :size="180"
-                                :margin="form.margin"
-                                :dotsColor="form.foreground_color"
-                                :backgroundColor="form.background_color"
-                                :dotStyle="form.dot_style"
-                                :cornerSquareStyle="form.corner_square_style"
-                                :cornerDotStyle="form.corner_dot_style"
-                                :errorCorrectionLevel="form.error_correction"
-                                :logoUrl="logoPreview"
-                                :logoSize="form.logo_size / 100"
-                                :frame-style="form.frame_style"
-                                :frame-color="form.frame_color"
-                                :frame-label-color="form.frame_label_color"
-                                :frame-text="form.frame_text"
-                                :frame-font-size="form.frame_font_size"
-                                :frame-font-family="form.frame_font_family"
-                                :frame-label-gap="form.frame_label_gap"
-                                :frame-icon="form.frame_icon"
-                            />
-                            <QrPreview v-else
-                                ref="qrPreviewRef"
-                                :data="qrContent"
-                                :width="280"
-                                :height="280"
-                                :margin="form.margin"
-                                :dotsColor="form.foreground_color"
-                                :backgroundColor="form.background_color"
-                                :dotStyle="form.dot_style"
-                                :cornerSquareStyle="form.corner_square_style"
-                                :cornerDotStyle="form.corner_dot_style"
-                                :errorCorrectionLevel="form.error_correction"
-                                :logoUrl="logoPreview"
-                                :logoSize="form.logo_size / 100"
-                            />
-                        </div>
+                            <div class="qf-preview-stage" ref="previewStageRef">
+                                <QrFrame v-if="form.frame_style && form.frame_style !== 'none'"
+                                    :data="qrContent"
+                                    :size="180"
+                                    :margin="form.margin"
+                                    :dotsColor="form.foreground_color"
+                                    :backgroundColor="form.background_color"
+                                    :dotStyle="form.dot_style"
+                                    :cornerSquareStyle="form.corner_square_style"
+                                    :cornerDotStyle="form.corner_dot_style"
+                                    :errorCorrectionLevel="form.error_correction"
+                                    :logoUrl="logoPreview"
+                                    :logoSize="form.logo_size / 100"
+                                    :frame-style="form.frame_style"
+                                    :frame-color="form.frame_color"
+                                    :frame-label-color="form.frame_label_color"
+                                    :frame-text="form.frame_text"
+                                    :frame-font-size="form.frame_font_size"
+                                    :frame-font-family="form.frame_font_family"
+                                    :frame-label-gap="form.frame_label_gap"
+                                    :frame-icon="form.frame_icon"
+                                />
+                                <QrPreview v-else
+                                    ref="qrPreviewRef"
+                                    :data="qrContent"
+                                    :width="280"
+                                    :height="280"
+                                    :margin="form.margin"
+                                    :dotsColor="form.foreground_color"
+                                    :backgroundColor="form.background_color"
+                                    :dotStyle="form.dot_style"
+                                    :cornerSquareStyle="form.corner_square_style"
+                                    :cornerDotStyle="form.corner_dot_style"
+                                    :errorCorrectionLevel="form.error_correction"
+                                    :logoUrl="logoPreview"
+                                    :logoSize="form.logo_size / 100"
+                                />
+                            </div>
 
-                        <!-- Footer text -->
-                        <p v-if="form.footer_text" :style="footerStyle">{{ form.footer_text }}</p>
+                            <!-- Footer text -->
+                            <p v-if="form.footer_text" :style="footerStyle">{{ form.footer_text }}</p>
 
-                        <!-- WiFi info block -->
-                        <div v-if="form.show_wifi_details" :style="wifiDetailsBaseStyle" class="space-y-1">
-                            <p>
-                                <span class="font-medium">WiFi Name: </span>
-                                <span>{{ form.ssid || 'MyNetwork' }}</span>
-                            </p>
-                            <p v-if="form.wifi_details_show_password && form.password">
-                                <span class="font-medium">Password: </span>
-                                <span :style="wifiPasswordStyle">{{ form.password }}</span>
-                            </p>
+                            <!-- WiFi info block -->
+                            <div v-if="form.show_wifi_details" :style="wifiDetailsBaseStyle" class="space-y-1">
+                                <p>
+                                    <span class="font-medium">WiFi Name: </span>
+                                    <span>{{ form.ssid || 'MyNetwork' }}</span>
+                                </p>
+                                <p v-if="form.wifi_details_show_password && form.password">
+                                    <span class="font-medium">Password: </span>
+                                    <span :style="wifiPasswordStyle">{{ form.password }}</span>
+                                </p>
+                            </div>
                         </div>
                     </div>
 
