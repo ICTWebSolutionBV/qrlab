@@ -4,7 +4,6 @@ import { Head, Link, useForm, usePage } from '@inertiajs/vue3'
 import AppLayout from '@/Layouts/AppLayout.vue'
 import QrPreview from '@/Components/QrPreview.vue'
 import QrFrame from '@/Components/QrFrame.vue'
-import { toPng } from 'html-to-image'
 import TextLabelEditor from '@/Components/TextLabelEditor.vue'
 import { getFontStack, monospace, sansSerif } from '@/config/fonts.js'
 
@@ -432,6 +431,8 @@ let copyStatusTimer = null
 const copyFramedToClipboard = async () => {
     const node = previewStageRef.value?.firstElementChild || previewStageRef.value
     if (!node) throw new Error('Preview not ready')
+    // Loaded on demand: it would add about 80 kB (gzip) to every page.
+    const { toPng } = await import('html-to-image')
     const dataUrl = await toPng(node, { pixelRatio: 3, cacheBust: true, backgroundColor: '#ffffff' })
     const res = await fetch(dataUrl)
     const blob = await res.blob()

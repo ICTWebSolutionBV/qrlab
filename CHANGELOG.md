@@ -19,6 +19,11 @@ Every push that ships production-visible changes should bump the appropriate seg
 
 _Nothing yet._
 
+## [1.4.5] — 2026-12-21
+
+### Changed
+- Copying a QR code with a frame to the clipboard is faster.
+
 ## [1.4.4] — 2026-12-21
 
 ### Fixed
@@ -165,7 +170,8 @@ First tagged release. QR Lab is now a full self-hosted QR platform with multi-ty
 - Music icon incorrectly shown for the analytics shortcut; replaced with bar-chart icon.
 - Dashboard card sizing and density iterated across breakpoints to balance readability and information density.
 
-[Unreleased]: https://github.com/ICTWebSolutionBV/qrlab/compare/v1.4.4...HEAD
+[Unreleased]: https://github.com/ICTWebSolutionBV/qrlab/compare/v1.4.5...HEAD
+[1.4.5]: https://github.com/ICTWebSolutionBV/qrlab/compare/v1.4.4...v1.4.5
 [1.4.4]: https://github.com/ICTWebSolutionBV/qrlab/compare/v1.4.3...v1.4.4
 [1.4.3]: https://github.com/ICTWebSolutionBV/qrlab/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/ICTWebSolutionBV/qrlab/compare/v1.4.1...v1.4.2
